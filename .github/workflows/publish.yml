@@ -1,9 +1,11 @@
 name: publish-bundle
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      zip_url:
+        description: "dist.zip 下载地址（需可被 GitHub 访问）"
+        required: true
 
 permissions:
   contents: write
@@ -18,7 +20,7 @@ jobs:
 
       - name: Download bundle
         run: |
-          curl -L --fail --retry 3 --max-time 120 -o dist.zip "https://aka.doubaocdn.com/s/UEZRrYjJTq"
+          curl -L --fail --retry 3 --max-time 300 -o dist.zip "${{ inputs.zip_url }}"
           unzip -o dist.zip
           ls -l index.js index.js.md5 index.config.js index.config.js.md5
 
